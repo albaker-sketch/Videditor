@@ -1,0 +1,3 @@
+jackma-failure/renders/*
+!jackma-failure/renders/final.mp4
+__pycache__/

@@ -1,0 +1,97 @@
+{
+ "name": "jackma-failure",
+ "fps": 60,
+ "width": 1920,
+ "height": 1080,
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#2A0F17",
+  "ink": "#F3EEE3",
+  "acc": "#A99C7A",
+  "clay": "#6A2537",
+  "hi": "#CFC19A",
+  "mut": "#8C7A72"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {
+  "young": "assets/jack_young.jpg",
+  "talk": "assets/jack_talk.jpg",
+  "smile": "assets/jack_smile.jpg",
+  "logo": "assets/logo_gold.png"
+ },
+ "post": {
+  "grain": 0.035,
+  "vignette": 0.3
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "file": "scenes/s1.js",
+   "start": 0,
+   "end": 4.2
+  },
+  {
+   "id": "s2",
+   "file": "scenes/s2.js",
+   "start": 4.2,
+   "end": 10.0,
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#120609"
+   }
+  },
+  {
+   "id": "s3",
+   "file": "scenes/s3.js",
+   "start": 10.0,
+   "end": 41.2,
+   "transition": {
+    "type": "wipe",
+    "dur": 0.5,
+    "dir": "rtl",
+    "bar": true,
+    "color": "#A99C7A"
+   }
+  },
+  {
+   "id": "s4",
+   "file": "scenes/s4.js",
+   "start": 41.2,
+   "end": 50.0,
+   "transition": {
+    "type": "flash",
+    "dur": 0.24
+   }
+  },
+  {
+   "id": "s5",
+   "file": "scenes/s5.js",
+   "start": 50.0,
+   "end": 63.0,
+   "transition": {
+    "type": "push",
+    "dur": 0.6,
+    "dir": "rtl",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "s6",
+   "file": "scenes/s6.js",
+   "start": 63.0,
+   "end": 72.0,
+   "transition": {
+    "type": "dip",
+    "dur": 0.6,
+    "color": "#2A0F17"
+   }
+  }
+ ]
+}

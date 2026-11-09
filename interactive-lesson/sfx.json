@@ -1,0 +1,202 @@
+[
+{
+"type": "pop",
+"at": 0.35,
+"gain": 0.3
+},
+{
+"type": "tick",
+"at": 1.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 2.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 2.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 3.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 3.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 4.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 4.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 5.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 5.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 6.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 6.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 7.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 7.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 8.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 8.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 9.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 9.6,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 10.1,
+"gain": 0.55
+},
+{
+"type": "tick",
+"at": 10.6,
+"gain": 0.55
+},
+{
+"type": "riser",
+"at": "scene:burst",
+"gain": 0.5
+},
+{
+"type": "impact",
+"at": "scene:burst",
+"gain": 0.9
+},
+{
+"type": "boom",
+"at": "scene:burst",
+"gain": 0.6
+},
+{
+"type": "shimmer",
+"at": "word:a1:6",
+"gain": 0.5
+},
+{
+"type": "swoosh-pass",
+"at": "scene:title",
+"gain": 0.6
+},
+{
+"type": "whoosh",
+"at": "scene:journey",
+"gain": 0.5
+},
+{
+"type": "shimmer",
+"at": "word:s1:2",
+"gain": 0.45
+},
+{
+"type": "pop",
+"at": "word:s2:3",
+"gain": 0.35
+},
+{
+"type": "pop",
+"at": "word:s2:4",
+"gain": 0.35
+},
+{
+"type": "pop",
+"at": "word:s2:5",
+"gain": 0.35
+},
+{
+"type": "pop",
+"at": "word:s2:6",
+"gain": 0.35
+},
+{
+"type": "swoosh-pass",
+"at": "line:s2-0.5",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "line:s3-0.5",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "line:s4-0.5",
+"gain": 0.4
+},
+{
+"type": "slide",
+"at": "line-end:s4-0.2",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:close",
+"gain": 0.6
+},
+{
+"type": "scratch",
+"at": "word:c1:5+0.3",
+"gain": 0.5
+},
+{
+"type": "impact",
+"at": "word:c2:3",
+"gain": 0.4
+},
+{
+"type": "shimmer",
+"at": "scene:end+0.2",
+"gain": 0.6
+},
+{
+"type": "shimmer",
+"at": "scene:end+1.8",
+"gain": 0.5
+}
+]

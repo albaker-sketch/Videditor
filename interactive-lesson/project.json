@@ -1,0 +1,129 @@
+{
+ "name": "interactive-lesson",
+ "fps": 60,
+ "width": 1920,
+ "height": 1080,
+ "bpm": 100,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#101B33",
+  "ink": "#F3EEE3",
+  "acc": "#A99C7A",
+  "clay": "#6A2537",
+  "hi": "#CFC19A",
+  "mut": "#8D93A6",
+  "navy": "#101B33",
+  "navy2": "#1C2B4D",
+  "cream": "#F3EEE3",
+  "bur": "#6A2537"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {},
+ "post": {
+  "grain": 0.03,
+  "vignette": 0.22
+ },
+ "voice": {
+  "name": "ar-SA-HamedNeural",
+  "rate": "-4%",
+  "pitch": "-2Hz"
+ },
+ "timing": {
+  "snap": "none",
+  "leadIn": 0.3,
+  "gap": 0.2,
+  "startPad": 4.2,
+  "tail": 0.4
+ },
+ "music": {
+  "key": "D",
+  "scale": "major",
+  "progression": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "level": -15,
+  "duck": -6,
+  "top": {
+   "hat": 10,
+   "pluck": 0
+  }
+ },
+ "sections": [
+  {
+   "name": "stop",
+   "at": 0
+  },
+  {
+   "name": "intro",
+   "at": "line:q1"
+  },
+  {
+   "name": "drop",
+   "at": "scene:burst"
+  },
+  {
+   "name": "break",
+   "at": "scene:journey"
+  },
+  {
+   "name": "outro",
+   "at": "scene:close"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "file": "scenes/hook.js",
+   "lines": [
+    "q1",
+    "q2"
+   ]
+  },
+  {
+   "id": "burst",
+   "file": "scenes/burst.js",
+   "lines": [
+    "a1"
+   ]
+  },
+  {
+   "id": "title",
+   "file": "scenes/title.js",
+   "lines": [
+    "t1"
+   ]
+  },
+  {
+   "id": "journey",
+   "file": "scenes/journey.js",
+   "lines": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "id": "close",
+   "file": "scenes/close.js",
+   "lines": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "lines": [],
+   "minDur": 6.0
+  }
+ ]
+}

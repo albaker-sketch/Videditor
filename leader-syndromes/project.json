@@ -1,0 +1,217 @@
+{
+ "name": "leader-syndromes",
+ "fps": 60,
+ "width": 1920,
+ "height": 1080,
+ "bpm": 96,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#2A0F17",
+  "ink": "#F3EEE3",
+  "acc": "#A99C7A",
+  "clay": "#6A2537",
+  "hi": "#CFC19A",
+  "mut": "#8C7A72"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {
+  "logo": "assets/logo_gold.png"
+ },
+ "post": {
+  "grain": 0.03,
+  "vignette": 0.28
+ },
+ "voice": {
+  "name": "ar-SA-HamedNeural",
+  "rate": "+8%",
+  "pitch": "-2Hz"
+ },
+ "timing": {
+  "snap": "none",
+  "leadIn": 0.3,
+  "gap": 0.18,
+  "startPad": 0.6,
+  "tail": 0.4
+ },
+ "music": {
+  "key": "D",
+  "scale": "minor",
+  "progression": [
+   0,
+   5,
+   2,
+   6
+  ],
+  "level": -16,
+  "duck": -6,
+  "top": {
+   "hat": 10,
+   "pluck": 0
+  }
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "at": 0
+  },
+  {
+   "name": "build",
+   "at": "scene:key"
+  },
+  {
+   "name": "break",
+   "at": "scene:sy1"
+  },
+  {
+   "name": "outro",
+   "at": "scene:outro"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "file": "scenes/hook.js",
+   "lines": [
+    "h1",
+    "h2"
+   ]
+  },
+  {
+   "id": "title",
+   "file": "scenes/title.js",
+   "lines": [
+    "t1"
+   ]
+  },
+  {
+   "id": "key",
+   "file": "scenes/key.js",
+   "lines": [
+    "k1"
+   ]
+  },
+  {
+   "id": "g1",
+   "file": "scenes/g1.js",
+   "lines": [
+    "g1"
+   ]
+  },
+  {
+   "id": "sy1",
+   "file": "scenes/sy1.js",
+   "lines": [
+    "l1a",
+    "l1b",
+    "l1c"
+   ]
+  },
+  {
+   "id": "sy2",
+   "file": "scenes/sy2.js",
+   "lines": [
+    "l2a",
+    "l2b",
+    "l2c"
+   ]
+  },
+  {
+   "id": "sy3",
+   "file": "scenes/sy3.js",
+   "lines": [
+    "l3a",
+    "l3b",
+    "l3c"
+   ]
+  },
+  {
+   "id": "sy4",
+   "file": "scenes/sy4.js",
+   "lines": [
+    "l4a",
+    "l4b",
+    "l4c"
+   ]
+  },
+  {
+   "id": "sy5",
+   "file": "scenes/sy5.js",
+   "lines": [
+    "l5a",
+    "l5b",
+    "l5c"
+   ]
+  },
+  {
+   "id": "g2",
+   "file": "scenes/g2.js",
+   "lines": [
+    "g2"
+   ]
+  },
+  {
+   "id": "sy6",
+   "file": "scenes/sy6.js",
+   "lines": [
+    "l6a",
+    "l6b",
+    "l6c"
+   ]
+  },
+  {
+   "id": "sy7",
+   "file": "scenes/sy7.js",
+   "lines": [
+    "l7a",
+    "l7b",
+    "l7c"
+   ]
+  },
+  {
+   "id": "sy8",
+   "file": "scenes/sy8.js",
+   "lines": [
+    "l8a",
+    "l8b",
+    "l8c"
+   ]
+  },
+  {
+   "id": "sy9",
+   "file": "scenes/sy9.js",
+   "lines": [
+    "l9a",
+    "l9b",
+    "l9c"
+   ]
+  },
+  {
+   "id": "sy10",
+   "file": "scenes/sy10.js",
+   "lines": [
+    "l10a",
+    "l10b",
+    "l10c"
+   ]
+  },
+  {
+   "id": "outro",
+   "file": "scenes/outro.js",
+   "lines": [
+    "o1",
+    "o2"
+   ]
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "lines": [],
+   "minDur": 5.0
+  }
+ ]
+}

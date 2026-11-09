@@ -1,0 +1,277 @@
+[
+{
+"type": "glitch",
+"at": "word:h2:3",
+"gain": 0.5
+},
+{
+"type": "impact",
+"at": "word:h2:3",
+"gain": 0.45
+},
+{
+"type": "swoosh-pass",
+"at": "scene:title",
+"gain": 0.5
+},
+{
+"type": "shimmer",
+"at": "word:t1:3",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:key",
+"gain": 0.5
+},
+{
+"type": "pop",
+"at": "word:k1:2",
+"gain": 0.45
+},
+{
+"type": "pop",
+"at": "word:k1:4",
+"gain": 0.45
+},
+{
+"type": "pop",
+"at": "word:k1:6",
+"gain": 0.45
+},
+{
+"type": "whoosh",
+"at": "scene:g1",
+"gain": 0.6
+},
+{
+"type": "boom",
+"at": "scene:g1+0.2",
+"gain": 0.35
+},
+{
+"type": "whoosh",
+"at": "scene:g2",
+"gain": 0.6
+},
+{
+"type": "boom",
+"at": "scene:g2+0.2",
+"gain": 0.35
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy1",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l1a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l1b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l1c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy2",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l2a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l2b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l2c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy3",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l3a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l3b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l3c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy4",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l4a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l4b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l4c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy5",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l5a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l5b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l5c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy6",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l6a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l6b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l6c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy7",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l7a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l7b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l7c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy8",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l8a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l8b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l8c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy9",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l9a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l9b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l9c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:sy10",
+"gain": 0.5
+},
+{
+"type": "slide",
+"at": "line:l10a",
+"gain": 0.35
+},
+{
+"type": "impact",
+"at": "line:l10b",
+"gain": 0.25
+},
+{
+"type": "shimmer",
+"at": "line:l10c",
+"gain": 0.4
+},
+{
+"type": "swoosh-pass",
+"at": "scene:outro",
+"gain": 0.5
+},
+{
+"type": "shimmer",
+"at": "line:o2+0.2",
+"gain": 0.5
+},
+{
+"type": "shimmer",
+"at": "scene:end+0.2",
+"gain": 0.7
+}
+]

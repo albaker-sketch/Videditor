@@ -5,3 +5,4 @@ leader-syndromes/renders/*
 __pycache__/
 interactive-lesson/renders/*
 !interactive-lesson/renders/final.mp4
+training-impact/work/

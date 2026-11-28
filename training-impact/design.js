@@ -6,7 +6,7 @@
   const E = { cubicOut: k => 1 - Math.pow(1 - k, 3), expoOut: k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k), cubicInOut: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, cubicIn: k => k * k * k, linear: k => k };
   const at = (t, a, b, e = 'cubicOut') => E[e](cl((t - a) / (b - a)));
   const K = (w, s) => `${w} ${s}px Kufi`, B = (w, s) => `${w} ${s}px Plex`;
-  let WORDS = [], SHOTS = [], DUR = 0, CHUNKS = [], small = null;
+  let WORDS = [], SHOTS = [], DUR = 0, CHUNKS = [], small = null, LOGO = null, VIEW = null;
 
   // ── أدوات الرسم ──
   function rr(X, x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); }
@@ -55,9 +55,9 @@
       const z = 1 + 0.045 * pr + pz, hx = 5 * Math.sin(t * 0.9) + 3 * Math.sin(t * 2.3), hy = 4 * Math.cos(t * 0.7);
       return { x: -12 + hx, y: -20 + hy, w: 1104, h: 1960, r: 0, cx: fx, cy: 540 - (z - 1) * 380, sh: 1080 / z, a: 1, b: 0 };
     }
-    if (m === 'card') { const f = 6 * Math.sin(t * 1.1); return { x: 40, y: 268 + f, w: 1000, h: 505, r: 30, cx: 960, cy: 612, sh: 936, a: 1, b: 1 }; }
+    if (m === 'card') { const f = 6 * Math.sin(t * 1.1); return { x: 40, y: 262 + f, w: 1000, h: 562, r: 30, cx: 960, cy: 540, sh: 1080, a: 1, b: 1 }; }
     if (m === 'circle') { const r = 250 + 6 * Math.sin(t * 1.3); return { x: 540 - r, y: 740 - r, w: 2 * r, h: 2 * r, r, cx: fx, cy: 360, sh: 640, a: 1, b: 1 }; }
-    return { x: 290, y: 330, w: 500, h: 253, r: 24, cx: 960, cy: 595, sh: 970, a: 0, b: 1 };
+    return { x: 290, y: 330, w: 500, h: 281, r: 24, cx: 960, cy: 540, sh: 1080, a: 0, b: 1 };
   }
   function viewState(t) {
     let i = 0; for (let j = 0; j < KF.length; j++) if (t >= KF[j][0]) i = j;
@@ -82,6 +82,7 @@
     let sh = v.sh, sw = sh * v.w / v.h;
     if (sw > 1920) { sw = 1920; sh = sw * v.h / v.w; } if (sh > 1080) { sh = 1080; sw = sh * v.w / v.h; }
     const sx = cl(v.cx - sw / 2, 0, 1920 - sw), sy = cl(v.cy - sh / 2, 0, 1080 - sh);
+    LOGO = null; if (sx + sw > 1675 && sy < 128) { const fx = v.w / sw, fy = v.h / sh; LOGO = { x1: v.x + (1675 - sx) * fx, x2: v.x + (Math.min(1860, sx + sw) - sx) * fx, y1: v.y + (Math.max(55, sy) - sy) * fy, y2: v.y + (130 - sy) * fy }; }
     X.save(); X.globalAlpha = v.a;
     if (v.b > 0.05) { X.shadowColor = 'rgba(0,0,0,.55)'; X.shadowBlur = 50 * v.b; X.shadowOffsetY = 18 * v.b; X.fillStyle = '#000'; rr(X, v.x, v.y, v.w, v.h, v.r); X.fill(); X.shadowColor = 'transparent'; }
     rr(X, v.x, v.y, v.w, v.h, v.r); X.clip();
@@ -121,10 +122,17 @@
   // ── عناصر المشاهد ──
   function bottomShade(X, a) { if (a <= 0) return; const g = X.createLinearGradient(0, 900, 0, 1920); g.addColorStop(0, 'rgba(10,14,28,0)'); g.addColorStop(0.45, 'rgba(10,14,28,.55)'); g.addColorStop(1, 'rgba(10,14,28,.85)'); X.save(); X.globalAlpha = a; X.fillStyle = g; X.fillRect(0, 900, 1080, 1020); X.restore(); }
   function header(X, t) {
-    const a = at(t, 6.9, 7.5) * (1 - at(t, 111.3, 111.7)); if (a <= 0) return;
-    const s = 'ماذا بعد انتهاء التدريب؟', f = B(700, 34), w = tw(X, s, f) + 70;
-    X.save(); X.globalAlpha = a; X.fillStyle = 'rgba(16,27,51,.75)'; rr(X, 540 - w / 2, 172, w, 64, 32); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 2; X.stroke();
-    text(X, s, 540, 216, f, HI); diamond(X, 540 - w / 2, 204, 7, GOLD); diamond(X, 540 + w / 2, 204, 7, GOLD); X.restore();
+    const a = at(t, 6.9, 7.5) * (1 - at(t, 111.3, 111.7));
+    const s = 'ماذا بعد انتهاء التدريب؟', f = B(700, 34), w = tw(X, s, f) + 70, h = 64;
+    // بوضع البطاقة: يلتصق بزاويتها العليا ويغطي شعار القناة
+    const c = VIEW ? cl((VIEW.card - 0.35) / 0.5) : 0;
+    let cx = lerp(540, 1030 - w / 2, E.cubicInOut(c)), cy = lerp(204, VIEW ? VIEW.y + 56 : 204, E.cubicInOut(c));
+    if (LOGO) { cx = Math.max(LOGO.x2 + 14, 1030) - w / 2; cy = (LOGO.y1 + LOGO.y2) / 2; }
+    const opaque = LOGO ? 1 : c;
+    if (a <= 0 && !LOGO) return;
+    X.save(); X.globalAlpha = LOGO ? 1 : a;
+    X.fillStyle = `rgba(16,27,51,${(0.75 + 0.25 * opaque).toFixed(2)})`; rr(X, cx - w / 2, cy - h / 2, w, h, h / 2); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 2; X.stroke();
+    X.globalAlpha = a; text(X, s, cx, cy + 12, f, HI); diamond(X, cx - w / 2, cy, 7, GOLD); diamond(X, cx + w / 2, cy, 7, GOLD); X.restore();
   }
   function hook(X, t) {
     if (t > 3.7) return; const out = 3.3;
@@ -158,14 +166,14 @@
     if (t < 14.0 || t > 19.7) return; const out = 1 - at(t, 19.15, 19.6);
     X.save(); X.globalAlpha = out;
     const k1 = at(t, 14.2, 14.6, 'expoOut');
-    person(X, 800, 1070, 210, CREAM, k1); text(X, 'المدرب', 800, 1250, K(800, 46), CREAM, k1);
+    person(X, 800, 1090, 210, CREAM, k1); text(X, 'المدرب', 800, 1265, K(800, 46), CREAM, k1);
     for (let i = 0; i < 3; i++) { const p = ((t - 14.7 - i * 0.4) % 1.2) / 1.2; if (t > 14.7 + i * 0.4 && t < 16.9) diamond(X, lerp(680, 420, p), 1050 - Math.sin(Math.PI * p) * 40, 9, GOLD, Math.sin(Math.PI * p)); }
     const ka = at(t, 16.93, 17.4, 'cubicOut');
     if (ka > 0) { X.strokeStyle = HI; X.lineWidth = 7; X.lineCap = 'round'; X.beginPath(); X.moveTo(670, 1060); X.lineTo(lerp(670, 420, ka), 1060); X.stroke();
       if (ka > 0.9) { X.fillStyle = HI; X.beginPath(); X.moveTo(400, 1060); X.lineTo(428, 1042); X.lineTo(428, 1078); X.closePath(); X.fill(); } }
     const k2 = at(t, 16.93, 17.3, 'expoOut'), lit = at(t, 17.57, 17.9);
     if (lit > 0) glow(X, 280, 1040, 200, HI, 0.5 * lit);
-    person(X, 280, 1070, 210, lit > 0.5 ? HI : 'rgba(243,238,227,.35)', k2); text(X, 'المتدرب', 280, 1250, K(800, 46), lit > 0.5 ? HI : CREAM, k2);
+    person(X, 280, 1090, 210, lit > 0.5 ? HI : 'rgba(243,238,227,.35)', k2); text(X, 'المتدرب', 280, 1265, K(800, 46), lit > 0.5 ? HI : CREAM, k2);
     words(X, t, ['الآن', 'يبدأ', 'دورك'], [16.93, 17.27, 17.57], 540, 1365, K(900, 70), HI);
     X.restore();
   }
@@ -177,37 +185,37 @@
   function ladder(X, t) {
     if (t < 35.6 || t > 52.8) return; const out = 1 - at(t, 52.2, 52.7);
     X.save(); X.globalAlpha = out;
-    text(X, 'سلّم المهارة', 540, 890, K(800, 56), HI, at(t, 37.4, 37.8));
+    text(X, 'سلّم المهارة', 540, 925, K(800, 56), HI, at(t, 37.4, 37.8));
     const k1 = at(t, 39.0, 39.45, 'expoOut'), k2 = at(t, 40.95, 41.4, 'expoOut'), g2 = at(t, 44.6, 45.1);
-    if (k1 > 0) { X.save(); X.globalAlpha *= k1; X.fillStyle = 'rgba(243,238,227,.10)'; X.fillRect(590, 1210 + (1 - k1) * 60, 400, 180); X.fillStyle = CREAM; X.fillRect(590, 1210 + (1 - k1) * 60, 400, 8);
-      text(X, 'وعي ومهارة', 790, 1320, K(800, 46), CREAM); X.restore(); }
-    if (k2 > 0) { X.save(); X.globalAlpha *= k2; if (g2 > 0) glow(X, 345, 1150, 330, HI, 0.35 * g2);
-      X.fillStyle = g2 > 0.5 ? 'rgba(207,193,154,.22)' : 'rgba(243,238,227,.10)'; X.fillRect(100, 1020 + (1 - k2) * 60, 480, 370); X.fillStyle = HI; X.fillRect(100, 1020 + (1 - k2) * 60, 480, 8);
-      text(X, 'مهارة في اللاوعي', 340, 1150, K(800, 46), CREAM);
-      text(X, 'بسلاسة وتمكّن', 340, 1235, K(800, 42), HI, g2); X.restore(); }
+    if (k1 > 0) { X.save(); X.globalAlpha *= k1; X.fillStyle = 'rgba(243,238,227,.10)'; X.fillRect(590, 1240 + (1 - k1) * 60, 400, 160); X.fillStyle = CREAM; X.fillRect(590, 1240 + (1 - k1) * 60, 400, 8);
+      text(X, 'وعي ومهارة', 790, 1340, K(800, 46), CREAM); X.restore(); }
+    if (k2 > 0) { X.save(); X.globalAlpha *= k2; if (g2 > 0) glow(X, 345, 1190, 330, HI, 0.35 * g2);
+      X.fillStyle = g2 > 0.5 ? 'rgba(207,193,154,.22)' : 'rgba(243,238,227,.10)'; X.fillRect(100, 1060 + (1 - k2) * 60, 480, 340); X.fillStyle = HI; X.fillRect(100, 1060 + (1 - k2) * 60, 480, 8);
+      text(X, 'مهارة في اللاوعي', 340, 1180, K(800, 46), CREAM);
+      text(X, 'بسلاسة وتمكّن', 340, 1260, K(800, 42), HI, g2); X.restore(); }
     // الشخص يصعد
-    const hop = at(t, 41.0, 41.8, 'cubicInOut'), px = lerp(790, 340, hop), base = lerp(1210, 1020, hop) - Math.sin(Math.PI * hop) * 90;
+    const hop = at(t, 41.0, 41.8, 'cubicInOut'), px = lerp(790, 340, hop), base = lerp(1240, 1060, hop) - Math.sin(Math.PI * hop) * 90;
     person(X, px, base - 46, 110, hop > 0.5 ? HI : CREAM, at(t, 39.3, 39.7));
     X.restore();
   }
   function compare(X, t) {
     if (t < 52.4 || t > 60.4) return; const out = 1 - at(t, 59.9, 60.3);
     X.save(); X.globalAlpha = out;
-    X.fillStyle = 'rgba(169,156,122,.45)'; X.fillRect(538, 880, 3, 480 * at(t, 52.5, 53.0));
-    text(X, 'المتمكّن', 800, 930, K(900, 60), HI, at(t, 52.6, 52.95));
-    text(X, 'يفكّر في:', 800, 995, B(400, 36), MUT, at(t, 52.9, 53.2));
+    X.fillStyle = 'rgba(169,156,122,.45)'; X.fillRect(538, 910, 3, 470 * at(t, 52.5, 53.0));
+    text(X, 'المتمكّن', 800, 965, K(900, 60), HI, at(t, 52.6, 52.95));
+    text(X, 'يفكّر في:', 800, 1025, B(400, 36), MUT, at(t, 52.9, 53.2));
     [['طاقة من أمامه', 53.49], ['مشاعره', 56.15], ['احتياجاته', 56.91]].forEach(([s, ts], i) => { const k = at(t, ts - 0.05, ts + 0.3, 'expoOut');
-      diamond(X, 940, 1075 + i * 90 - 14, 9, GOLD, k); text(X, s, 915, 1075 + i * 90 + (1 - k) * 20, B(700, 46), CREAM, k, 'right'); });
-    text(X, 'غير المتمكّن', 280, 930, K(900, 60), PINK, at(t, 58.2, 58.55));
+      diamond(X, 940, 1100 + i * 90 - 14, 9, GOLD, k); text(X, s, 915, 1100 + i * 90 + (1 - k) * 20, B(700, 46), CREAM, k, 'right'); });
+    text(X, 'غير المتمكّن', 280, 965, K(900, 60), PINK, at(t, 58.2, 58.55));
     const k = at(t, 59.43, 59.8, 'expoOut');
-    if (k > 0) { person(X, 280, 1120, 140, PINK, k); X.save(); X.globalAlpha *= k; X.strokeStyle = PINK; X.lineWidth = 5; X.setLineDash([10, 10]);
-      X.beginPath(); X.arc(280, 1100, 110, -Math.PI / 2 + t * 2, -Math.PI / 2 + t * 2 + 5.3); X.stroke(); X.restore();
-      text(X, 'ينشغل بنفسه', 280, 1290, B(700, 46), PINK, k); }
+    if (k > 0) { person(X, 280, 1150, 140, PINK, k); X.save(); X.globalAlpha *= k; X.strokeStyle = PINK; X.lineWidth = 5; X.setLineDash([10, 10]);
+      X.beginPath(); X.arc(280, 1130, 110, -Math.PI / 2 + t * 2, -Math.PI / 2 + t * 2 + 5.3); X.stroke(); X.restore();
+      text(X, 'ينشغل بنفسه', 280, 1320, B(700, 46), PINK, k); }
     X.restore();
   }
   function roles(X, t, v) {
     if (t < 64.6 || t > 76.0) return; const out = 1 - at(t, 74.4, 75.4);
-    const yb = lerp(1060, 905, v.card);
+    const yb = lerp(1060, 940, v.card);
     if (v.card < 0.5) bottomShade(X, at(t, 64.6, 65.0) * out * (1 - v.card));
     const R = [[['قائد', 65.21], ['معلم', 66.63], ['إداري', 67.61]], [['أكبر موظف', 68.87], ['أصغر موظف', 70.01]], [['سنة… سنتين', 72.17], ['عشرون سنة خبرة', 73.65]]];
     R.forEach((row, ri) => { const f = K(800, 44), ws = row.map(([s]) => tw(X, s, f) + 70), tot = ws.reduce((a, b) => a + b, 0) + 24 * (row.length - 1); let xr = 540 + tot / 2;
@@ -224,10 +232,10 @@
   function benefits(X, t) {
     if (t < 76.0 || t > 84.6) return; const out = 1 - at(t, 84.0, 84.45);
     X.save(); X.globalAlpha = out;
-    text(X, 'لا تطلع إلا بفائدة', 540, 900, K(800, 54), HI, at(t, 77.0, 77.4));
+    text(X, 'لا تطلع إلا بفائدة', 540, 935, K(800, 54), HI, at(t, 77.0, 77.4));
     const glowK = at(t, 83.77, 84.0);
     [['معرفية', 78.33], ['سلوكية', 79.71], ['وجدانية', 80.79], ['مهارية', 81.83]].forEach(([s, ts], i) => {
-      const cx = i % 2 === 0 ? 750 : 320, cy = i < 2 ? 1030 : 1220, k = at(t, ts - 0.05, ts + 0.35, 'expoOut'); if (k <= 0) return;
+      const cx = i % 2 === 0 ? 750 : 320, cy = i < 2 ? 1060 : 1245, k = at(t, ts - 0.05, ts + 0.35, 'expoOut'); if (k <= 0) return;
       X.save(); X.globalAlpha *= k; X.translate(cx, cy + (1 - k) * 40);
       if (glowK > 0) glow(X, 0, 0, 260, HI, 0.3 * glowK);
       X.fillStyle = 'rgba(243,238,227,.07)'; rr(X, -200, -76, 400, 152, 24); X.fill(); X.strokeStyle = glowK > 0.5 ? HI : 'rgba(169,156,122,.6)'; X.lineWidth = glowK > 0.5 ? 4 : 2.5; X.stroke();
@@ -251,12 +259,12 @@
   function closing(X, t) {
     if (t < 98.2 || t > 111.8) return; const out = 1 - at(t, 111.25, 111.6);
     X.save(); X.globalAlpha = out;
-    words(X, t, ['حتى', 'المدرب…'], [98.3, 98.5], 540, 900, K(900, 66), CREAM);
-    words(X, t, ['يتعلّم'], [98.8], 540, 1040, K(900, 120), HI);
-    pill(X, 'طرح السؤال', 720, 1210, K(800, 44), at(t, 99.6, 99.95, 'expoOut'), { h: 88 });
-    pill(X, 'تغيير الموضوع', 330, 1210, K(800, 44), at(t, 104.3, 104.65, 'expoOut'), { h: 88 });
+    words(X, t, ['حتى', 'المدرب…'], [98.3, 98.5], 540, 930, K(900, 66), CREAM);
+    words(X, t, ['يتعلّم'], [98.8], 540, 1065, K(900, 120), HI);
+    pill(X, 'طرح السؤال', 720, 1225, K(800, 44), at(t, 99.6, 99.95, 'expoOut'), { h: 88 });
+    pill(X, 'تغيير الموضوع', 330, 1225, K(800, 44), at(t, 104.3, 104.65, 'expoOut'), { h: 88 });
     const km = at(t, 106.5, 106.9);
-    if (km > 0) { bar(X, 210, 870, 1290, km, GOLD, 3); text(X, 'كلها مهارات', 540, 1360, B(700, 44), HI, km); }
+    if (km > 0) { bar(X, 210, 870, 1300, km, GOLD, 3); text(X, 'كلها مهارات', 540, 1365, B(700, 44), HI, km); }
     X.restore();
   }
   function endCard(X, t) {
@@ -271,7 +279,7 @@
     init(w, s, d) { WORDS = w.words; SHOTS = s; DUR = d; buildChunks(); small = document.createElement('canvas'); small.width = 27; small.height = 48; },
     draw(X, IMG, t) {
       X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = NAVY; X.fillRect(0, 0, 1080, 1920);
-      const v = viewState(t); drawVideo(X, IMG, t, v);
+      const v = viewState(t); VIEW = v; drawVideo(X, IMG, t, v);
       if (v.full > 0.01 && t > 3.7) bottomShade(X, 0.55 * v.full);
       hook(X, t); title(X, t); header(X, t); chips3(X, t); handoff(X, t);
       bigText(X, t, 20.7, 22.5, [{ w: ['لا', 'بد', 'أن', 'يكون', 'عندك'], t: [18.91, 19.17, 19.27, 20.33, 20.51], y: 1150, f: B(700, 50), c: CREAM }, { w: ['دافعٌ', 'للتعلّم', 'الذاتي'], t: [20.83, 21.25, 21.71], y: 1290, f: K(900, 100), c: HI }]);

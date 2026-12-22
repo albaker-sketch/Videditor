@@ -1,0 +1,134 @@
+{
+ "name": "claude-teaser",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 110,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#F0EEE6",
+  "ink": "#1F1E1D",
+  "acc": "#D97757",
+  "clay": "#C15F3C",
+  "hi": "#E8A283",
+  "mut": "#8A847A",
+  "dark": "#191817",
+  "paper": "#FAF9F5"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {},
+ "post": {
+  "grain": 0.03,
+  "vignette": 0.2
+ },
+ "voice": {
+  "name": "ar-QA-MoazNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "timing": {
+  "snap": "none",
+  "leadIn": 0.3,
+  "gap": 0.2,
+  "startPad": 1.4,
+  "tail": 0.3
+ },
+ "music": {
+  "key": "D",
+  "scale": "minor",
+  "progression": [
+   0,
+   5,
+   2,
+   6
+  ],
+  "level": -13,
+  "duck": -6,
+  "top": {
+   "hat": 12,
+   "pluck": 2
+  }
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "at": 0
+  },
+  {
+   "name": "build",
+   "at": "scene:burst"
+  },
+  {
+   "name": "drop",
+   "at": "scene:gallery"
+  },
+  {
+   "name": "break",
+   "at": "scene:reveal"
+  },
+  {
+   "name": "drop",
+   "at": "scene:invite"
+  },
+  {
+   "name": "outro",
+   "at": "scene:cta"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "file": "scenes/hook.js",
+   "lines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "burst",
+   "file": "scenes/burst.js",
+   "lines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "gallery",
+   "file": "scenes/gallery.js",
+   "lines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "reveal",
+   "file": "scenes/reveal.js",
+   "lines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "invite",
+   "file": "scenes/invite.js",
+   "lines": [
+    "l5",
+    "l6"
+   ]
+  },
+  {
+   "id": "cta",
+   "file": "scenes/cta.js",
+   "lines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "lines": [],
+   "minDur": 3.0
+  }
+ ]
+}

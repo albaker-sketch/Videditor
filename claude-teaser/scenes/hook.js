@@ -15,7 +15,7 @@ MOTION.scene({ id: 'hook',
     const n = Math.max(0, Math.min(PROMPT.length, Math.floor((t - t0) / per) + 1));
     const txt = t >= t0 ? PROMPT.slice(0, n).join(' ') : '';
     X.font = ctx.font('body', 700, 46); const tw = X.measureText(txt).width;
-    const sendAt = sp.e + 0.15, press = ctx.prog(t, sendAt, sendAt + 0.25);
+    const sendAt = Math.min(sp.e + 0.1, ctx.scene.end - 0.45), press = ctx.prog(t, sendAt, sendAt + 0.25);
     const rise = at(lt, 0, 0.8, 'expoOut');
     JM.chatBox(ctx, t, { y: 1020 + (1 - rise) * 120, a: rise, text: txt || null, cursor: t < sendAt ? (90 + 900 - 50 - tw - 14) : null, sendOn: n >= PROMPT.length, press });
     // موجة الإرسال

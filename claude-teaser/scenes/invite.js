@@ -11,10 +11,10 @@ MOTION.scene({ id: 'invite', transition: { type: 'push', dur: 0.55, dir: 'up', e
   draw(t, lt, ctx) {
     const { X, P, at } = ctx;
     JM.bg(ctx, P.bg); JM.glow(ctx, 540, 900, 900, '#FFFFFF', 0.7);
-    // «باكر!»
+    // «غداً!»
     const w0 = ctx.wordTime('l5', 0), kb = at(t, w0.s - 0.08, w0.s + 0.35, 'expoOut');
     if (kb > 0) { X.save(); X.translate(540, 300); X.rotate(-0.06); const z = 1.4 - 0.4 * kb; X.scale(z, z); X.globalAlpha = kb;
-      X.fillStyle = P.acc; X.beginPath(); X.roundRect(-190, -95, 380, 150, 75); X.fill(); ctx.text(X, 'باكر!', 0, 22, { family: 'display', weight: 900, size: 96, color: P.paper }); X.restore(); }
+      X.fillStyle = P.acc; X.beginPath(); X.roundRect(-190, -95, 380, 150, 75); X.fill(); ctx.text(X, 'غداً!', 0, 22, { family: 'display', weight: 900, size: 96, color: P.paper }); X.restore(); }
     // التذكرة
     const kc = at(lt, 0.15, 0.8, 'expoOut'), cy = 470 + (1 - kc) * 400;
     X.save(); X.globalAlpha = kc; X.shadowColor = 'rgba(31,30,29,.18)'; X.shadowBlur = 60; X.shadowOffsetY = 24;

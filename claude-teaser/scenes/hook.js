@@ -22,5 +22,5 @@ MOTION.scene({ id: 'hook',
     const r = ctx.prog(t, sendAt, sendAt + 0.7);
     if (r > 0 && r < 1) { X.save(); X.strokeStyle = P.acc; X.globalAlpha = 1 - r; X.lineWidth = 6; X.beginPath(); X.arc(160, 1105, 40 + 200 * r, 0, 6.2832); X.stroke(); X.restore(); }
     // ترجمة الصوت
-    JM.vwords(ctx, t, 'تخيّل… تكتب جملة وحدة بس…', 'l1', 540, 1420, { family: 'display', weight: 800, size: 64, color: P.paper, hl: { 'جملة': P.acc, 'وحدة': P.acc } });
+    JM.vwords(ctx, t, 'تخيّل… أن تكتب جملة واحدة فقط…', 'l1', 540, 1420, { family: 'display', weight: 800, size: 60, color: P.paper, hl: { 'جملة': P.acc, 'واحدة': P.acc } });
   } });

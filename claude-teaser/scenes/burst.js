@@ -9,7 +9,7 @@ MOTION.scene({ id: 'burst', transition: { type: 'cut' },
   },
   draw(t, lt, ctx) {
     const { X, P, at } = ctx;
-    const boom = ctx.wordTime('l2', 2).s - 0.05, kb = at(t, boom, boom + 0.5, 'expoOut');
+    const boom = ctx.wordTime('l2', 3).s - 0.05, kb = at(t, boom, boom + 0.5, 'expoOut');
     // الخلفية: داكنة ثم تدفى
     JM.bg(ctx, P.dark);
     X.save(); X.globalAlpha = at(t, boom, boom + 1.2, 'cubicOut'); JM.bg(ctx, '#2B1D17'); X.restore();
@@ -27,7 +27,7 @@ MOTION.scene({ id: 'burst', transition: { type: 'cut' },
     // أشكال تدور حول الجملة
     this.shapes.forEach((s, i) => { const k = at(t, boom + i * 0.03, boom + 0.6 + i * 0.03, 'expoOut'); if (k <= 0) return;
       const a = s.a + lt * 0.25, d = (s.d + 140) * (0.4 + 0.6 * k); JM.shape(X, s.k, 540 + Math.cos(a) * d, 920 + Math.sin(a) * d * 0.9 + 12 * Math.sin(lt * 2 + s.ph), s.s * k, s.rot * lt, s.col, 0.7); });
-    JM.vwords(ctx, t, 'وتتحوّل قدامك', 'l2', 540, 760, { family: 'display', weight: 800, size: 70, color: P.paper });
-    JM.vwords(ctx, t, 'لفيلم موشن جرافيك', 'l2', 540, 950, { family: 'display', weight: 900, size: 90, color: P.paper, off: 2 });
-    JM.vwords(ctx, t, 'كامل!', 'l2', 540, 1140, { family: 'display', weight: 900, size: 150, color: P.acc, off: 5 });
+    JM.vwords(ctx, t, 'فتتحوّل أمامك', 'l2', 540, 760, { family: 'display', weight: 800, size: 70, color: P.paper });
+    JM.vwords(ctx, t, 'إلى فيلم موشن جرافيك', 'l2', 540, 950, { family: 'display', weight: 900, size: 76, color: P.paper, off: 2 });
+    JM.vwords(ctx, t, 'كامل!', 'l2', 540, 1140, { family: 'display', weight: 900, size: 150, color: P.acc, off: 6 });
   } });

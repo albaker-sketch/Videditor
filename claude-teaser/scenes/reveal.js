@@ -25,9 +25,9 @@ MOTION.scene({ id: 'reveal', transition: { type: 'glitch', dur: 0.4 },
     const mm = s => `0:${String(Math.floor(s)).padStart(2, '0')}`;
     ctx.text(X, mm(t) + ' / ' + mm(dur), vx + 24, vy + vh - 62, { family: 'num', weight: 600, size: 24, color: P.ink, dir: 'ltr', align: 'left' });
     X.restore();
-    JM.vwords(ctx, t, 'والفيديو اللي تشوفه الحين…', 'l4', 540, 1290, { family: 'display', weight: 800, size: 66, color: P.paper, hl: { 'الحين…': P.hi } });
-    JM.vwords(ctx, t, 'مسوّى كله بـ', 'l4', 540, 1430, { family: 'display', weight: 800, size: 66, color: P.paper, off: 4 });
-    const w6 = ctx.wordTime('l4', 6), kc = at(t, w6.s - 0.05, w6.s + 0.4, 'expoOut');
+    JM.vwords(ctx, t, 'وهذا الفيديو الذي تشاهده الآن…', 'l4', 540, 1290, { family: 'display', weight: 800, size: 62, color: P.paper, hl: { 'الآن…': P.hi } });
+    JM.vwords(ctx, t, 'صُمّم بالكامل بـ', 'l4', 540, 1430, { family: 'display', weight: 800, size: 66, color: P.paper, off: 5 });
+    const w6 = ctx.wordTime('l4', 7), kc = at(t, w6.s - 0.05, w6.s + 0.4, 'expoOut');
     if (kc > 0) { X.save(); X.translate(540, 1600); const z = 0.8 + 0.2 * kc; X.scale(z, z); JM.wordmark(ctx, 0, 0, 170, P.acc, kc);
       const sh = at(t, w6.s + 0.4, w6.s + 1.2, 'cubicInOut'); if (sh > 0 && sh < 1) { X.globalCompositeOperation = 'source-atop'; } X.restore();
       const shx = at(t, w6.s + 0.45, w6.s + 1.15, 'cubicInOut'); if (shx > 0 && shx < 1) { X.save(); X.globalAlpha = 0.5 * Math.sin(Math.PI * shx); X.fillStyle = '#FFF4EC'; X.translate(300 + 480 * shx, 1545); X.rotate(0.35); X.fillRect(-18, -90, 36, 180); X.restore(); } }

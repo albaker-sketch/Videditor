@@ -50,7 +50,7 @@ MOTION.scene({ id: 'gallery', transition: { type: 'iris', dur: 0.6, at: [540, 95
       X.fillStyle = on ? P.acc : 'rgba(31,30,29,.06)'; X.beginPath(); X.roundRect(-w / 2, -40, w, 80, 40); X.fill(); X.strokeStyle = on ? P.acc : 'rgba(31,30,29,.25)'; X.lineWidth = 2; X.stroke();
       ctx.text(X, c, 0, 14, { family: 'display', weight: 800, size: 40, color: on ? P.paper : P.ink }); X.restore(); });
     // بدون برامج معقدة
-    const b = JM.vwords(ctx, t, 'بدون برامج تصميم معقّدة', 'l3', 540, 1450, { family: 'display', weight: 900, size: 72, color: P.ink, off: 5, hl: { 'معقّدة': P.clay } });
+    const b = JM.vwords(ctx, t, 'دون برامج تصميم معقّدة', 'l3', 540, 1450, { family: 'display', weight: 900, size: 72, color: P.ink, off: 5, hl: { 'معقّدة': P.clay } });
     const lw = b && b.find(x => x.text.includes('معقّدة'));
     if (lw) { const w8 = ctx.wordTime('l3', 8), k = at(t, w8.e, w8.e + 0.35, 'cubicOut'); if (k > 0) { X.fillStyle = P.acc; X.fillRect(lw.x + lw.w * (1 - k) - 6, lw.cy - 4, (lw.w + 12) * k, 9); } }
   } });

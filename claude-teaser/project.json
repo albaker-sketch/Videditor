@@ -27,9 +27,9 @@
   "vignette": 0.2
  },
  "voice": {
-  "name": "ar-QA-MoazNeural",
-  "rate": "+0%",
-  "pitch": "+0Hz"
+  "name": "ar-SA-HamedNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
  },
  "timing": {
   "snap": "none",

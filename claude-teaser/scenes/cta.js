@@ -7,6 +7,6 @@ MOTION.scene({ id: 'cta', transition: { type: 'wipe', dur: 0.5, dir: 'up', bar: 
     JM.bg(ctx, P.acc); JM.glow(ctx, 540, 900, 900, P.hi, 0.5);
     this.sh.forEach((s, i) => JM.shape(X, s.k, s.x + 20 * Math.sin(lt * s.sp + s.ph), s.y - lt * 40 * s.sp, s.s, lt * s.sp + s.ph, i % 2 ? P.paper : P.clay, 0.28 * at(lt, 0.1 + i * 0.02, 0.5 + i * 0.02)));
     JM.vwords(ctx, t, 'تعال…', 'l7', 540, 760, { family: 'display', weight: 900, size: 150, color: P.paper });
-    JM.vwords(ctx, t, 'وسوّ فيديوك الأول', 'l7', 540, 960, { family: 'display', weight: 900, size: 92, color: P.paper, off: 1 });
+    JM.vwords(ctx, t, 'واصنع فيديوك الأول', 'l7', 540, 960, { family: 'display', weight: 900, size: 92, color: P.paper, off: 1 });
     JM.vwords(ctx, t, 'بنفسك', 'l7', 540, 1150, { family: 'display', weight: 900, size: 130, color: P.ink, off: 4 });
   } });

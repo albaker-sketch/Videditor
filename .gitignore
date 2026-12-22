@@ -10,3 +10,4 @@ training-impact/cover/preview.jpg
 claude-teaser/renders/*
 !claude-teaser/renders/final.mp4
 claude-teaser/vo/
+claude-teaser/renders/*.wav

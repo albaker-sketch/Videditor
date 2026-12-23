@@ -1,0 +1,108 @@
+{
+ "name": "next-seat",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 96,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#F0EEE6",
+  "ink": "#1F1E1D",
+  "acc": "#D97757",
+  "clay": "#C15F3C",
+  "hi": "#E8A283",
+  "mut": "#8A847A",
+  "dark": "#191817",
+  "paper": "#FAF9F5"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {},
+ "post": {
+  "grain": 0.03,
+  "vignette": 0.18
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "file": "scenes/hook.js"
+  },
+  {
+   "id": "wall",
+   "file": "scenes/wall.js",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "formula",
+   "file": "scenes/formula.js",
+   "transition": {
+    "type": "iris",
+    "dur": 0.5,
+    "at": [
+     540,
+     700
+    ]
+   }
+  },
+  {
+   "id": "quotes",
+   "file": "scenes/quotes.js",
+   "transition": {
+    "type": "push",
+    "dur": 0.55,
+    "dir": "up",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "idea",
+   "file": "scenes/idea.js",
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#191817"
+   }
+  },
+  {
+   "id": "seat",
+   "file": "scenes/seat.js",
+   "transition": {
+    "type": "crossfade",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "cta",
+   "file": "scenes/cta.js",
+   "transition": {
+    "type": "iris",
+    "dur": 0.6,
+    "at": [
+     540,
+     1060
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#191817"
+   }
+  }
+ ],
+ "motionBlur": {
+  "samples": 5,
+  "shutter": 0.6,
+  "transitions": true
+ }
+}

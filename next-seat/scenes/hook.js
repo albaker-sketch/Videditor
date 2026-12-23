@@ -15,8 +15,8 @@ MOTION.scene({ id: 'hook',
     const k = at(lt, .12, .6, 'expoOut'); X.save(); X.globalAlpha = k; X.translate(540, 390 + (1 - k) * 50);
     X.fillStyle = P.paper; X.beginPath(); X.roundRect(-375, -92, 750, 176, 50); X.fill(); X.beginPath(); X.moveTo(210, 70); X.lineTo(270, 126); X.lineTo(280, 60); X.closePath(); X.fill();
     const wr = at(lt, .65, .75); for (let i = 0; i < 3; i++) { X.globalAlpha = k * (1 - wr); X.fillStyle = P.mut; X.beginPath(); X.arc(-44 + i * 44, -4 - 10 * Math.max(0, Math.sin(lt * 11 - i)), 12, 0, 6.2832); X.fill(); }
-    X.restore(); ctx.text(X, '«كنت قبل متخوفة…»', 540, 408, { family: 'display', weight: 800, size: 62, color: P.ink, alpha: wr });
-    JM.quoteTag(ctx, t, 'من كلام إحدى المشاركات', 215, .15, 46);
+    X.restore(); ctx.text(X, 'كنت متخوّفًا…', 540, 408, { family: 'display', weight: 800, size: 72, color: P.ink, alpha: wr });
+    JM.quoteTag(ctx, t, 'شعور أحد المشاركين', 215, .15, 52, false);
     JM.vwords(ctx, t, 'قبل الورشة…', 'l1', 540, 1465, { size: 92, color: P.paper }); 
-    JM.vwords(ctx, t, 'كانت متخوّفة', 'l1', 540, 1590, { size: 76, color: P.hi, off: 2 });
+    JM.vwords(ctx, t, 'كان متخوّفًا', 'l1', 540, 1590, { size: 76, color: P.hi, off: 2 });
   } });

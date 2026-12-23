@@ -173,6 +173,16 @@ const JM = {
     ctx.text(X, ar, x + tot / 2, y, { family: fam, weight: 800, size, color: col, align: 'right', alpha: a });
     ctx.text(X, 'Claude', x - tot / 2, y, { family: 'num', weight: 700, size: size * 1.1, color: ccol, align: 'left', dir: 'ltr', alpha: a });
   },
+  // شارة «من كلام المشاركين»: كبسولة برتقالية + علامة اقتباس + خط يرتسم تحتها
+  quoteTag(ctx, t, s, y, at0, size = 50) {
+    const { X, P } = ctx, k = ctx.at(t, at0, at0 + .45, 'backOut'); if (k <= 0) return;
+    X.font = ctx.font('display', 800, size); X.direction = 'rtl'; const w = X.measureText(s).width + size * 2.9, h = size * 1.9;
+    X.save(); X.translate(540, y); X.scale(k, k); X.fillStyle = P.acc; X.beginPath(); X.roundRect(-w / 2, -h / 2, w, h, h / 2); X.fill();
+    ctx.text(X, s, -size * .5, size * .34, { family: 'display', weight: 800, size, color: P.paper });
+    X.fillStyle = P.paper; const q = size * .2; for (const dx of [0, size * .52]) { const cx = w / 2 - size * .85 - dx, cy = -size * .12; X.beginPath(); X.arc(cx, cy + q * .6, q, 0, 6.2832); X.fill(); X.beginPath(); X.moveTo(cx + q, cy + q * .6); X.quadraticCurveTo(cx + q, cy - q * 1.5, cx - q * .5, cy - q * 1.6); X.lineTo(cx - q * .2, cy - q * .6); X.closePath(); X.fill(); }
+    X.restore();
+    const u = ctx.at(t, at0 + .3, at0 + .8, 'cubicInOut'); X.fillStyle = P.acc; X.beginPath(); X.roundRect(540 + w * .3 - w * .6 * u, y + h / 2 + 16, Math.max(1, w * .6 * u), 7, 4); X.fill();
+  },
   // علامة Claude النصية مع نقطة برتقالية
   wordmark(ctx, x, y, size, col, a = 1) {
     const { X, P } = ctx; if (a <= 0) return;

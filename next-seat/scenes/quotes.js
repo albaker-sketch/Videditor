@@ -7,7 +7,7 @@ const Q = [
 MOTION.scene({ id: 'quotes',
   draw(t, lt, ctx) {
     const { X, P, at } = ctx; JM.bg(ctx, P.bg); JM.glow(ctx, 540, 850, 800, '#FFFFFF', .7);
-    ctx.text(X, 'من آراء المشاركين', 540, 255, { family: 'body', weight: 700, size: 44, color: P.mut, alpha: at(lt, .1, .5) });
+    JM.quoteTag(ctx, t, 'من آراء المشاركين', 240, ctx.scene.start + .1, 58);
     const T = Q.map(q => ctx.wordTime('l4', q.w).s - .22);
     Q.forEach((q, i) => { const s = T[i], k = at(t, s, s + .6, 'expoOut'); if (k <= 0) return; let back = 0; for (let j = i + 1; j < 3; j++) back += at(t, T[j], T[j] + .6, 'expoOut');
       X.save(); X.translate(540, 830 + (1 - k) * 1300 - back * 74); X.rotate((1 - k) * .16 + [-.018, .02, -.012][i]); const z = 1 - back * .07; X.scale(z, z);

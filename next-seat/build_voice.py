@@ -1,6 +1,6 @@
 """صوت ElevenLabs + وقفات داخل الصمت الحقيقي → vo/vo_full.wav و timeline.json (توقيت الكلمات من ElevenLabs نفسه)"""
 import json, subprocess, wave, numpy as np
-SR = 48000; START = 1.3; TAIL = 5.2
+SR = 48000; START = 1.3; TAIL = 6.2
 x = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','assets/elevenlabs_mazen.mp3','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout, np.int16).astype(np.float32)
 # الجملة الأولى بصيغة المذكر: نفس طول القديمة، فالتوقيت بعدها ما يتغير
 m = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','assets/l1_m.mp3','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout, np.int16).astype(np.float32)

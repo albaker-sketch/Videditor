@@ -1,5 +1,5 @@
 {
- "duration": 40.15,
+ "duration": 41.15,
  "bpm": 96,
  "beatsPerBar": 4,
  "beatOffset": 0,
@@ -68,7 +68,8 @@
   38.125,
   38.75,
   39.375,
-  40.0
+  40.0,
+  40.625
  ],
  "bars": [
   0.0,
@@ -93,7 +94,7 @@
   {
    "name": "intro",
    "start": 0,
-   "end": 40.15
+   "end": 41.15
   }
  ],
  "scenes": [
@@ -199,7 +200,7 @@
    "id": "end",
    "file": "scenes/end.js",
    "start": 36.01,
-   "end": 40.15,
+   "end": 41.15,
    "lines": [],
    "transition": {
     "type": "dip",

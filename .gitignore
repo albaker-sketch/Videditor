@@ -14,3 +14,4 @@ claude-teaser/renders/*.wav
 next-seat/renders/*
 !next-seat/renders/final.mp4
 next-seat/vo/
+next-seat/cover/renders/

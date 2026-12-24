@@ -1,0 +1,43 @@
+{
+ "name": "cover",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 96,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#F0EEE6",
+  "ink": "#1F1E1D",
+  "acc": "#D97757",
+  "clay": "#C15F3C",
+  "hi": "#E8A283",
+  "mut": "#8A847A",
+  "dark": "#191817",
+  "paper": "#FAF9F5"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {},
+ "post": {
+  "grain": 0.02,
+  "vignette": 0.15
+ },
+ "scenes": [
+  {
+   "id": "a",
+   "file": "scenes/a.js",
+   "start": 0,
+   "end": 1
+  },
+  {
+   "id": "b",
+   "file": "scenes/b.js",
+   "start": 1,
+   "end": 2
+  }
+ ]
+}

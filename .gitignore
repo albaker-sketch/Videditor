@@ -15,3 +15,6 @@ next-seat/renders/*
 !next-seat/renders/final.mp4
 next-seat/vo/
 next-seat/cover/renders/
+session-welcome/renders/*
+!session-welcome/renders/final_*.mp4
+session-welcome/vo/

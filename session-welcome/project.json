@@ -1,0 +1,133 @@
+{
+ "name": "session-welcome",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 100,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#F0EEE6",
+  "ink": "#1F1E1D",
+  "acc": "#D97757",
+  "clay": "#C15F3C",
+  "hi": "#E8A283",
+  "mut": "#8A847A",
+  "dark": "#191817",
+  "paper": "#FAF9F5"
+ },
+ "fonts": {
+  "display": "Noto Kufi Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {},
+ "post": {
+  "grain": 0.03,
+  "vignette": 0.18
+ },
+ "scenes": [
+  {
+   "id": "hello",
+   "file": "scenes/hello.js"
+  },
+  {
+   "id": "doubt",
+   "file": "scenes/doubt.js",
+   "transition": {
+    "type": "dip",
+    "dur": 0.45,
+    "color": "#191817"
+   }
+  },
+  {
+   "id": "story",
+   "file": "scenes/story.js",
+   "transition": {
+    "type": "crossfade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "idea",
+   "file": "scenes/idea.js",
+   "transition": {
+    "type": "dip",
+    "dur": 0.45,
+    "color": "#191817"
+   }
+  },
+  {
+   "id": "steps",
+   "file": "scenes/steps.js",
+   "transition": {
+    "type": "iris",
+    "dur": 0.55,
+    "at": [
+     540,
+     960
+    ]
+   }
+  },
+  {
+   "id": "done",
+   "file": "scenes/done.js",
+   "transition": {
+    "type": "zoom",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "needs",
+   "file": "scenes/needs.js",
+   "transition": {
+    "type": "push",
+    "dur": 0.5,
+    "dir": "up",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "support",
+   "file": "scenes/support.js",
+   "transition": {
+    "type": "push",
+    "dur": 0.5,
+    "dir": "rtl",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "reveal",
+   "file": "scenes/reveal.js",
+   "transition": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "date",
+   "file": "scenes/date.js",
+   "transition": {
+    "type": "push",
+    "dur": 0.5,
+    "dir": "up",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "transition": {
+    "type": "dip",
+    "dur": 0.45,
+    "color": "#191817"
+   }
+  }
+ ],
+ "motionBlur": {
+  "samples": 5,
+  "shutter": 0.6,
+  "transitions": true
+ },
+ "trainee": "آمنة"
+}

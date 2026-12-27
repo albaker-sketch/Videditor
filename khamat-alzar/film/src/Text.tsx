@@ -81,9 +81,13 @@ const End: React.FC = () => {
   });
   return (
     <div dir="rtl" lang="ar" style={{ position: "absolute", top: 215, left: 0, right: 0, textAlign: "center", fontFamily: "Zain", color: CREAM, textShadow: "0 3px 20px rgba(5,8,18,.6)" }}>
-      <div style={{ fontSize: 96, fontWeight: 800, lineHeight: 1.25, ...up(59.1) }}>رواه البخاري</div>
-      <div style={{ fontSize: 48, fontWeight: 400, color: HI, marginTop: 16, ...up(59.5) }}>كتاب التوحيد · 7466</div>
-      <Img src={staticFile("logo_gold.png")} style={{ width: 230, marginTop: 44, filter: "brightness(1.28)", ...up(60.1) }} />
+      <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.36, whiteSpace: "nowrap", ...up(59.1) }}>
+        <span style={{ fontWeight: 400 }}>أخرجه</span> البخاري <span style={{ fontWeight: 700, fontSize: 76, color: HI }}>(7466)</span>،
+      </div>
+      <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.36, whiteSpace: "nowrap", ...up(59.4) }}>
+        ومسلم <span style={{ fontWeight: 700, fontSize: 76, color: HI }}>(2809)</span>
+      </div>
+      <Img src={staticFile("logo_gold.png")} style={{ width: 215, marginTop: 34, filter: "brightness(1.28)", ...up(60.1) }} />
       <div dir="ltr" style={{ fontSize: 44, fontWeight: 700, marginTop: 12, ...up(60.5) }}>@aj_albaker</div>
     </div>
   );

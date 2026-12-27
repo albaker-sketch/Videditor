@@ -18,6 +18,7 @@ const KEYS: [number, keyof typeof LOOKS][] = [
   [40.0, "cedar"], [44.4, "cedar"], [46.8, "still"], [51.8, "still"], [55.8, "final"], [70, "final"],
 ];
 const mix3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+export const LOOK = (n: keyof typeof LOOKS) => LOOKS[n] as Look;
 export const lookAt = (t: number): Look => {
   for (let i = 1; i < KEYS.length; i++)
     if (t <= KEYS[i][0]) {
@@ -172,9 +173,10 @@ export const makeScene = (cv: HTMLCanvasElement, T: Tex) => {
     strip(P, (PL.stemW / 2) * st, 0.5, PL.stemW - 0.5, PL.ah, (k2) => dim * (0.62 + 0.42 * smooth(k2 * 2.5)), X, Y);
   };
 
-  return (t: number, cam: { x: number; y: number; z: number }) => {
+  /** hero: للكفر فقط — نبتة بمكان وحجم مختلف وبلا نباتات خلفية */
+  return (t: number, cam: { x: number; y: number; z: number }, hero?: { x: number; y: number; S: number; look: Look }) => {
     const Z = cam.z, gy = 960 - cam.y * Z, X = (x: number) => 540 + (x - cam.x) * Z, Y = (y: number) => gy + y * Z;
-    const L = lookAt(t), w = windAt(t), T_ = travelAt(t), hz = Y(HORIZON);
+    const L = hero?.look ?? lookAt(t), w = windAt(t) * (hero ? 0.25 : 1), T_ = travelAt(t), hz = Y(HORIZON);
     gl.viewport(0, 0, 1080, 1920);
     // السماء
     gl.useProgram(sky.p); gl.uniform2f(sky.u("res"), 1080, 1920);
@@ -206,7 +208,7 @@ export const makeScene = (cv: HTMLCanvasElement, T: Tex) => {
     };
 
     // نباتات الخلفية
-    if (gy < 2300)
+    if (gy < 2300 && !hero)
       for (const [cx, d, s] of CLONES) {
         const k = (d + 390) / 390;
         if (X(cx) < -500 || X(cx) > 1580) continue;
@@ -247,9 +249,10 @@ export const makeScene = (cv: HTMLCanvasElement, T: Tex) => {
 
     // النبتة
     if (gy < 2700 && X(0) > -900 && X(0) < 1980) {
-      shadow(0, 8, 150, 26, 0.5);
+      const hx = hero?.x ?? 0, hy = hero?.y ?? 0;
+      shadow(hx, hy + 8, 150, 26, 0.5);
       use("plant", 0, 0, 0);
-      plant(t, 790, X, Y, 0, 1.06); flush();
+      plant(t, hero?.S ?? 790, (x) => X(hx + x), (y) => Y(hy + y), 0, 1.06); flush();
     }
     ground("blades", 3);
   };

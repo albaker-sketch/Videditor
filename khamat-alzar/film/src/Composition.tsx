@@ -1,9 +1,10 @@
 import React from "react";
-import { AbsoluteFill, Composition, staticFile } from "remotion";
+import { AbsoluteFill, Composition, Still, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/fonts";
 import { World } from "./World";
 import { Texts } from "./Text";
+import { Cover } from "./Cover";
 import timing from "./timing.json";
 
 const AR = "U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E";
@@ -20,5 +21,8 @@ export const Film: React.FC = () => (
 );
 
 export const MyComposition = () => (
+  <>
+  <Still id="Cover" component={Cover} width={1080} height={1920} defaultProps={{ look: "storm" as const, t: 36.6 }} />
   <Composition id="KhamatAlZar" component={Film} durationInFrames={Math.round(timing.duration * 60)} fps={60} width={1080} height={1920} />
+  </>
 );

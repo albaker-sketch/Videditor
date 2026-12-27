@@ -11,3 +11,6 @@ claude-teaser/renders/*
 !claude-teaser/renders/final.mp4
 claude-teaser/vo/
 claude-teaser/renders/*.wav
+khamat-alzar/renders/*
+!khamat-alzar/renders/final.mp4
+khamat-alzar/audio/fx.wav

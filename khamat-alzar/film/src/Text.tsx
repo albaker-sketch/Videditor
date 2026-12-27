@@ -80,15 +80,18 @@ const End: React.FC = () => {
     translate: `0px ${interpolate(t, [s, s + 0.9], [24, 0], ease)}px`,
   });
   return (
-    <div dir="rtl" lang="ar" style={{ position: "absolute", top: 215, left: 0, right: 0, textAlign: "center", fontFamily: "Zain", color: CREAM, textShadow: "0 3px 20px rgba(5,8,18,.6)" }}>
-      <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.36, whiteSpace: "nowrap", ...up(59.1) }}>
-        <span style={{ fontWeight: 400 }}>أخرجه</span> البخاري <span style={{ fontWeight: 700, fontSize: 76, color: HI }}>(7466)</span>،
+    <div dir="rtl" lang="ar" style={{ position: "absolute", top: 245, left: 0, right: 0, textAlign: "center", fontFamily: "Zain", color: CREAM, textShadow: "0 3px 20px rgba(5,8,18,.6)" }}>
+      <div style={{ fontSize: 42, fontWeight: 400, color: HI, lineHeight: 1.3, ...up(59.1) }}>أخرجه</div>
+      <div style={{ display: "flex", justifyContent: "center", gap: 40, marginTop: 4 }}>
+        {[["البخاري", "7466", 59.3], ["ومسلم", "2809", 59.5]].map(([n, k, s]) => (
+          <div key={k} style={{ whiteSpace: "nowrap", ...up(s as number) }}>
+            <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.3 }}>{n}</div>
+            <div style={{ fontSize: 34, fontWeight: 700, color: HI, lineHeight: 1.15 }}>{k}</div>
+          </div>
+        ))}
       </div>
-      <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.36, whiteSpace: "nowrap", ...up(59.4) }}>
-        ومسلم <span style={{ fontWeight: 700, fontSize: 76, color: HI }}>(2809)</span>
-      </div>
-      <Img src={staticFile("logo_gold.png")} style={{ width: 215, marginTop: 34, filter: "brightness(1.28)", ...up(60.1) }} />
-      <div dir="ltr" style={{ fontSize: 44, fontWeight: 700, marginTop: 12, ...up(60.5) }}>@aj_albaker</div>
+      <Img src={staticFile("logo_gold.png")} style={{ width: 225, marginTop: 46, filter: "brightness(1.28)", ...up(60.1) }} />
+      <div dir="ltr" style={{ fontSize: 38, fontWeight: 700, marginTop: 12, ...up(60.5) }}>@aj_albaker</div>
     </div>
   );
 };

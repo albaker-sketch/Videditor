@@ -14,3 +14,6 @@ claude-teaser/renders/*.wav
 khamat-alzar/renders/*
 !khamat-alzar/renders/final.mp4
 khamat-alzar/audio/fx.wav
+tilawat-masad/renders/*
+!tilawat-masad/renders/final.mp4
+tilawat-masad/film/public/person/

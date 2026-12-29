@@ -24,7 +24,8 @@ void main(){
   if(dust>0.){ vec2 q=vec2(v.x*2.2-t*.55,v.y*9.+.25*sin(v.x*5.+t)); float d=fbm(q+fbm(q*1.7-t*.2)); d=smoothstep(.42,.9,d)*smoothstep(.40,.72,v.y); c=mix(c,vec3(.50,.40,.30)*(.35+.4*(1.-v.y)),d*dust); }
   // تعتيم خلف الآية
   c*=1.-.45*exp(-pow((v.y-.25)/.15,2.))*(pa>0.?1.:0.);
-  // القارئ
+  // القارئ (الأرضية المعتمة تلحقه هو كامل حتى وهو يختفي)
+  float fl=pow(smoothstep(1530./1920.,1772./1920.,v.y),.8); c*=1.-pa*fl;
   vec2 u=vec2((v.x),(v.y*1920.-py)/840.);
   if(pa>0. && u.y>0. && u.y<1.){
     vec4 s=texture(P,u); 
@@ -34,11 +35,11 @@ void main(){
     f*=mix(vec3(1.),.72+rim*.75,.22);
     f*=1.-.32*smoothstep(.12,.5,abs(v.x-.5)); 
     f*=pl; f+=rim*e*(.55+.2*pl)*smoothstep(.95,.3,u.y);
-    float k=s.a*pa; 
+    f*=1.-fl; float k=s.a*pa; 
     c*=1.-.55*pa*smoothstep(.45,1.,u.y); c=mix(c,f,k);
   }
   // أرضية معتمة تحت القارئ
-  c*=1.-pa*pow(smoothstep(1530./1920.,1772./1920.,v.y),.8);
+  
   vec2 w=v-.5; c*=1.-.55*dot(w,w)*1.3;
   c+=(h(v*vec2(1080.,1920.)+fract(t)*91.7)-.5)*.022;
   o=vec4(c,1.);
